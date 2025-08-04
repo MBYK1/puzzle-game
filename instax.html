@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Picture Puzzle Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f4f4f4;
+    }
+
+    h1 {
+      margin-top: 20px;
+    }
+
+    #game-board {
+      display: grid;
+      grid-template-columns: repeat(4, 120px);
+      grid-gap: 15px;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .puzzle {
+      width: 120px;
+      height: 120px;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .puzzle:hover {
+      transform: scale(1.05);
+    }
+
+    .selected {
+      border: 2px solid green;
+    }
+
+    #hacked-message {
+      display: none;
+      color: red;
+      font-size: 2em;
+      font-weight: bold;
+      margin-top: 30px;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Match the Pictures</h1>
+  <div id="game-board">
+    <!-- Matching Pairs -->
+    <img src="https://via.placeholder.com/120?text=Sun" class="puzzle" data-pair="1">
+    <img src="https://via.placeholder.com/120?text=Beach" class="puzzle" data-pair="1">
+
+    <img src="https://via.placeholder.com/120?text=Cat" class="puzzle" data-pair="2">
+    <img src="https://via.placeholder.com/120?text=Fish" class="puzzle" data-pair="2">
+
+    <img src="https://via.placeholder.com/120?text=Book" class="puzzle" data-pair="3">
+    <img src="https://via.placeholder.com/120?text=Library" class="puzzle" data-pair="3">
+
+    <img src="https://via.placeholder.com/120?text=Moon" class="puzzle" data-pair="4">
+    <img src="https://via.placeholder.com/120?text=Night" class="puzzle" data-pair="4">
+
+    <!-- Trap image -->
+    <img src="https://via.placeholder.com/120?text=Virus" class="puzzle trap" alt="trap">
+  </div>
+
+  <div id="hacked-message">💀 YOU'VE BEEN HACKED! 💀</div>
+
+  <script>
+    let firstClick = null;
+
+    document.querySelectorAll('.puzzle').forEach(img => {
+      img.addEventListener('click', function () {
+        if (img.classList.contains('trap')) {
+          document.getElementById('hacked-message').style.display = 'block';
+          return;
+        }
+
+        if (!firstClick) {
+          firstClick = img;
+          img.classList.add('selected');
+        } else {
+          if (firstClick === img) {
+            return; // ignore double click on same image
+          }
+
+          if (firstClick.dataset.pair === img.dataset.pair) {
+            alert("✅ It's a match!");
+          } else {
+            alert("❌ Not a match.");
+          }
+
+          firstClick.classList.remove('selected');
+          firstClick = null;
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
